@@ -1,0 +1,13 @@
+{
+  "name": "pysage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PySage - Python 学习平台（含账号与云端同步）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

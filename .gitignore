@@ -1,0 +1,17 @@
+# 运行时用户数据（含账号与会话，禁止上传）
+data/
+*/data/*.json
+sw-academy/data/
+python-academy/data/
+c-academy/data/
+mcu-academy/data/
+sage-center/data/
+
+# 依赖与本地环境
+node_modules/
+.codebuddy/
+.cloudstudio
+
+# 临时产物
+*.png
+*.log

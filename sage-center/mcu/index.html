@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="McuSage：单片机学习工作台。51/STM32 知识地图、外设片段库、GPIO/中断/定时器/串口改错与编程练习，每一步关键代码都有批改讲解。">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>McuSage · 单片机学习工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c2410c'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='bold' fill='white' text-anchor='middle'%3EPy%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+  <div class="shell">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <a class="brand" href="#/">
+        <div class="brand-mark">MC</div>
+        <div class="brand-text">
+          <b>McuSage</b>
+          <span>MCU Academy</span>
+        </div>
+      </a>
+
+      <nav class="side-nav" id="side-nav"></nav>
+
+      <div class="side-foot">
+        <div class="mini-progress">
+          <div class="mini-bar"><i></i></div>
+          <span class="mini-label">练习完成 0/0</span>
+        </div>
+        <div class="mini-progress" style="font-size:11px;color:var(--muted-2)">
+          <span>按 <code style="font-size:10.5px">/</code> 快速搜索</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 主区域 -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="btn-menu" aria-label="菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+
+        <a class="center-btn" id="btn-center" href="../" title="返回 Sage 学习中心">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.6 12 4l8 6.6"/><path d="M6.5 9.6V20h11V9.6"/></svg>
+          <span class="center-text">学习中心</span>
+        </a>
+
+        <div class="crumb" id="crumb"><b>首页</b></div>
+
+        <div class="top-spacer"></div>
+
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search-input" type="text" placeholder="搜索知识点、术语、题目…" autocomplete="off" spellcheck="false">
+        </div>
+
+        <button class="account-btn" id="btn-account" aria-label="账号">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+          <span id="account-name">登录</span>
+        </button>
+
+        <button class="icon-btn" id="btn-settings" aria-label="设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg>
+        </button>
+
+        <button class="icon-btn" id="btn-theme" aria-label="切换主题">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+        </button>
+      </header>
+
+      <div class="view" id="view"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="toast-wrap" id="toasts"></div>
+
+  <!-- 数据 -->
+  <script src="assets/js/data/knowledge-1.js"></script>
+  <script src="assets/js/data/knowledge-2.js"></script>
+  <script src="assets/js/data/terms.js"></script>
+  <script src="assets/js/data/snippets.js"></script>
+  <script src="assets/js/data/exercises.js"></script>
+  <script src="assets/js/data/fill.js"></script>
+  <script src="assets/js/data/quiz.js"></script>
+  <script src="assets/js/data/assembly.js"></script>
+
+  <!-- 基础设施 -->
+  <script src="assets/js/util.js"></script>
+  <script src="assets/js/cloud.js"></script>
+
+  <!-- 引擎 -->
+  <script src="assets/js/engine/diagnose.js"></script>
+  <script src="assets/js/engine/llm.js"></script>
+  <script src="assets/js/engine/explain-code.js"></script>
+  <script src="assets/js/engine/runner.js"></script>
+
+  <!-- 视图 -->
+  <script src="assets/js/views-snippets.js"></script>
+  <script src="assets/js/views-explain.js"></script>
+  <script src="assets/js/views-learn.js"></script>
+  <script src="assets/js/views-practice.js"></script>
+  <script src="assets/js/views-assembly.js"></script>
+  <script src="assets/js/views-quiz.js"></script>
+  <script src="assets/js/views-ai.js"></script>
+  <script src="assets/js/views-gen.js"></script>
+  <script src="assets/js/app.js"></script>
+
+  <!-- 返回学习中心：带上访问参数（sharecode），单独部署时自动隐藏 -->
+  <script>
+  (function () {
+    var a = document.getElementById("btn-center");
+    if (!a) return;
+    if (!/^\/(python|c|mcu)(\/|$)/.test(location.pathname)) { a.style.display = "none"; return; }
+    try { a.href = new URL("../" + location.search, location.href).href; } catch (e) {}
+  })();
+  </script>
+</body>
+</html>
