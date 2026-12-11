@@ -82,30 +82,41 @@ AI      AI 生成学习模块 · AI 教学 · AI 问题收集
 
 ## 目录结构
 
+仓库里有两类东西：**四个独立学习站**（根目录，各自完整可单跑）和**一个门户**（`sage-center/`）。
+
 ```
 sage-academy/
-├── sage-center/            # 门户 + 网关（推荐从这里启动）
-│   ├── index.html          #   学习中心首页（四个站的入口卡片）
-│   ├── server.js           #   零依赖 Node 服务：静态路由 + 账号 + 同步 + 编译
+├── sage-center/                 # ← 门户 + 网关，推荐从这里启动
+│   ├── index.html               #   学习中心首页（四个站的入口卡片）
+│   ├── server.js                #   零依赖 Node 服务：静态路由 + 账号 + 同步 + 编译
 │   ├── package.json
-│   ├── python/             #   PySage 站（/python/）
-│   ├── c/                  #   CSage 站（/c/）
-│   ├── mcu/                #   McuSage 站（/mcu/）
-│   └── sw/                 #   SwSage 站（/sw/）
-├── python-academy/         # PySage 独立版（可单独部署为纯静态站）
-├── c-academy/              # CSage 独立版
-├── mcu-academy/            # McuSage 独立版
-├── Qoder-完整提示词.md      # 用 Qoder 1:1 还原/重建本项目的提示词
-└── Qoder-更新提示词.md      # 增量开发（AI 学习路线生成器）的提示词
+│   ├── python/                  #   PySage 站（挂载在 /python/）
+│   ├── c/                       #   CSage 站（挂载在 /c/）
+│   ├── mcu/                     #   McuSage 站（挂载在 /mcu/）
+│   └── sw/                      #   SwSage 站（挂载在 /sw/，带自己的 server.js）
+│
+├── python-academy/              # PySage 独立版：index.html + server.js + assets/
+├── c-academy/                   # CSage 独立版（额外带 in.txt 用于编译接口自测）
+├── mcu-academy/                 # McuSage 独立版
+├── sw-academy/                  # SwSage 独立版
+│
+├── Qoder-完整提示词.md           # 用 Qoder 1:1 还原/重建本项目的提示词
+└── Qoder-更新提示词.md           # 增量开发（AI 学习路线生成器）的提示词
 ```
 
-> 独立版和 `sage-center/*` 下的站点是同一份前端；独立版适合直接扔到任意静态托管上。
+**两类目录的关系**
+
+- 四个 `*-academy/` 是**完整独立站**：每个都有 `index.html` + `server.js` + `package.json` + `assets/`，
+  `cd` 进去 `node server.js` 就能单独跑，也可以只把 `index.html + assets/` 丢给任意静态托管。
+- `sage-center/{python,c,mcu,sw}` 是同一份前端的**站内副本**，由 `sage-center/server.js` 统一挂在子路径下，
+  好处是四个站共用一个端口、一个账号体系、一份 `/api/*`。
+- 所以改前端时，两侧都要同步（或者只改一边再拷过去）——这是这份仓库目前唯一需要人工同步的地方。
 
 ---
 
 ## 运行
 
-### 方式一：完整模式（含账号同步、C 代码服务端编译）
+### 方式一：门户模式（四站同域 + 账号同步 + C 服务端编译）
 
 ```bash
 cd sage-center
@@ -116,9 +127,16 @@ node server.js            # 默认 3000 端口，可用 PORT 环境变量覆盖
 要求 Node ≥ 18。想启用 C 的服务端编译，机器上需要有 `gcc`；
 没有也能用，`/api/health` 探测不到就会自动走公共编译服务。
 
-### 方式二：纯静态（无后端）
+### 方式二：单站模式
 
-把 `python-academy/`、`c-academy/`、`mcu-academy/`（和 `sage-center/sw/`）任一目录丢给任意静态服务器
+```bash
+cd python-academy         # 或 c-academy / mcu-academy / sw-academy
+node server.js            # 各站自带的最小服务
+```
+
+### 方式三：纯静态（无后端）
+
+把任一 `*-academy/` 目录（或 `sage-center/sw/`）丢给任意静态服务器
 （GitHub Pages / Nginx / `python -m http.server`）即可。
 此时账号同步与 C 服务端编译自动降级关闭，**本地学习、判题、AI 功能全部照常**。
 
@@ -130,6 +148,14 @@ node server.js            # 默认 3000 端口，可用 PORT 环境变量覆盖
 - 仓库里不含任何用户数据（`data/` 被 `.gitignore` 排除）
 - AI Key 只存在浏览器本地，不写入仓库、不上传
 - 仓库内不含任何已泄露的 Key（历史 Key 已在服务商后台吊销）
+
+---
+
+## 仓库现状
+
+- 206 个文件、约 3.4 MB，全部为源码与静态资源，无构建产物
+- 无 CI、无测试脚本、暂未附 `LICENSE`
+- 默认分支 `main`
 
 ---
 
